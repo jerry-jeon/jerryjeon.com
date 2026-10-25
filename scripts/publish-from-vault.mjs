@@ -122,7 +122,7 @@ const slugFor = (fm, file) => (fm?.slug ? String(fm.slug) : slugify(fm?.title ||
 
 function summaryFor(fm, body) {
   if (fm?.summary) return String(fm.summary)
-  const p = body.trim().split(/\n\s*\n/)[0]?.replace(/^\s*[-*]\s+/gm, '').replace(/\s+/g, ' ').trim() || ''
+  const p = body.trim().split(/\n\s*\n/).find((b) => !/^#/.test(b.trim()))?.replace(/^\s*[-*]\s+/gm, '').replace(/\s+/g, ' ').trim() || ''
   return p.length > 180 ? p.slice(0, 177) + '…' : p
 }
 
